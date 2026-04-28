@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeWear - Minimalist Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --cream: #f5f5f0;
+            --cream-dark: #e8e8e0;
+            --green: #10b981;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--cream);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            border-bottom: 2px solid var(--black);
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+        }
+
+        .brand {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3rem;
+            border: 2px solid var(--black);
+            border-radius: 0;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--black);
+        }
+
+        .search-suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border: 2px solid var(--black);
+            border-top: none;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+            z-index: 10;
+        }
+
+        .suggestion-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 1px solid var(--cream-dark);
+            transition: background 0.2s ease;
+        }
+
+        .suggestion-item:hover,
+        .suggestion-item.active {
+            background: var(--cream);
+        }
+
+        .suggestion-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 2px solid var(--black);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: var(--cream);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--green);
+        }
+
+        .stars {
+            color: var(--green);
+            font-size: 0.9rem;
+        }
+
+        /* Product Page */
+        .product-hero {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+        }
+
+        .product-main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-bottom: 4rem;
+        }
+
+        .image-gallery {
+            position: relative;
+            height: 500px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 2px solid var(--black);
+        }
+
+        .image-thumbnails {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border: 2px solid var(--cream);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail.active {
+            border-color: var(--black);
+        }
+
+        .product-details h1 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+
+        .original-price {
+            font-size: 1.2rem;
+            text-decoration: line-through;
+            color: var(--black);
+            opacity: 0.6;
+            margin-left: 1rem;
+        }
+
+        .description {
+            margin: 2rem 0;
+            line-height: 1.7;
+        }
+
+        .description.expanded {
+            max-height: none;
+        }
+
+        .description-toggle {
+            color: var(--green);
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+        }
+
+        /* Related Products & Reviews */
+        .section {
+            padding: 4rem 0;
+            border-top: 2px solid var(--black);
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Reviews */
+        .review-card {
+            background: var(--white);
+            border: 1px solid var(--cream-dark);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 0;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-main {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .image-gallery {
+                height: 400px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Utilities */
+        .text-center { text-align: center; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mt-4 { margin-top: 4rem; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand">LuxeWear</div>
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" placeholder="Search for clothing..." id="searchInput">
+                    <div class="search-suggestions" id="searchSuggestions">
+                        <div class="suggestion-item" data-product="0">Men's Classic White Shirt</div>
+                        <div class="suggestion-item" data-product="1">Women's Black Dress</div>
+                        <div class="suggestion-item" data-product="2">Denim Jacket</div>
+                        <div class="suggestion-item" data-product="3">Cashmere Sweater</div>
+                        <div class="suggestion-item" data-product="4">Leather Boots</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Homepage -->
+    <main id="homepage">
+        <div class="container">
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+
+            <!-- Homepage Reviews -->
+            <div class="section">
+                <h2 class="section-title">Customer Favorites</h2>
+                <div class="review-card fade-in-up">
+                    <div class="review-header">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <span class="reviewer-name">Sarah K.</span>
+                    </div>
+                    <p>"Absolutely stunning quality. The fit is perfect and the minimalist design is exactly what I was looking for."</p>
+                </div>
+                <div class="review-card fade-in-up" style="animation-delay: 0.2s;">
+                    <div class="review-header">
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <span class="reviewer-name">Michael R.</span>
+                    </div>
+                    <p>"Best purchase of the year. Fast shipping and premium materials."</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Detail Page -->
+    <main id="productPage" style="display: none;">
+        <div class="container">
+            <div class="product-hero">
+                <div class="product-main">
+                    <div class="image-gallery">
+                        <img src="" alt="" class="main-image" id="mainProductImage">
+                        <div class="image-thumbnails" id="imageThumbnails"></div>
+                    </div>
+                    <div class="product-details">
+                        <h1 id="productTitle"></h1>
+                        <div class="price-container">
+                            <span class="price" id="productPrice"></span>
+                            <span class="original-price" id="originalPrice"></span>
+                        </div>
+                        <div class="description" id="productDescription"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="section">
+                <h2 class="section-title">You Might Also Like</h2>
+                <div class="product-grid" id="relatedProducts"></div>
+            </div>
+
+            <!-- Product Reviews -->
+            <div class="section">
+                <h2 class="section-title">Reviews</h2>
+                <div id="productReviews">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="reviewer-name">Emma W.</span>
+                        </div>
+                        <p>"Perfect fit and incredible quality. The minimalist design elevates any outfit."</p>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="reviewer-name">James L.</span>
+                        </div>
+                        <p>"Worth every penny. The craftsmanship is outstanding."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Product Data
+        const products = [
+            {
+                id: 0,
+                name: "Men's Classic White Shirt",
+                price: "$89",
+                originalPrice: "$120",
+                images: [
+                    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1529139578436-9dc8b9e8e3e4?w=500&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500&h=600&fit=crop"
+                ],
+                rating: 4.8,
+                description: "Crafted from premium cotton with a tailored fit. Perfect for both formal and casual occasions. Italian stitching and mother-of-pearl buttons.",
+                shortDesc: "Premium cotton shirt with tailored fit."
+            },
+            {
+                id: 1,
+                name: "Women's Black Midi Dress",
+                price: "$149",
+                originalPrice: "$200",
+                images: [
+                    "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=500&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1594909296328-b6f000c35b2a?w=500&h=600&fit=crop"
+                ],
+                rating: 4.9,
+                description: "Elegant midi dress with subtle pleating and adjustable straps. Made from sustainable silk blend fabric with lining for comfort.",
+                shortDesc: "Elegant midi dress in silk blend."
+            },
+            {
+                id: 2,
+                name: "Denim Jacket",
+                price: "$129",
+                originalPrice: "$180",
+                images: [
+                    "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1543005170-4bb9f881deed?w=500&h=600&fit=crop",
+                    "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500&h=600&fit=crop"
+                ],
+                rating: 4.7,
+                description: "Vintage wash denim jacket with custom brass hardware. Relaxed fit with internal pockets and reinforced stitching.",
+                shortDesc: "Vintage wash denim jacket."
+            }
+        ];
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const searchSuggestions = document.getElementById('searchSuggestions');
+        const productGrid = document.getElementById('productGrid');
+        const homepage = document.getElementById('homepage');
+        const productPage = document.getElementById('productPage');
+        const mainProductImage = document.getElementById('mainProductImage');
+        const imageThumbnails = document.getElementById('imageThumbnails');
+        const productTitle = document.getElementById('productTitle');
+        const productPrice = document.getElementById('productPrice');
+        const originalPrice = document.getElementById('originalPrice');
+        const productDescription = document.getElementById('productDescription');
+        const relatedProducts = document.getElementById('relatedProducts');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            initSearch();
+        });
+
+        // Render Products
+        function renderProducts(productsToRender = products) {
+            productGrid.innerHTML = '';
+            productsToRender.forEach((product, index) => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card fade-in-up';
+                productCard.style.animationDelay = `${index * 0.1}s`;
+                productCard.innerHTML = `
+                    <img src="${product.images[0]}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-rating">
+                            <div class="stars">${renderStars(product.rating)}</div>
+                            <span>(${product.rating})</span>
+                        </div>
+                    </div>
+                `;
+                productCard.addEventListener('click', () => showProductDetail(product.id));
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        function renderStars(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= Math.floor(rating)) {
+                    stars += '<i class="fas fa-star"></i>';
+                } else if (i === Math.ceil(rating) && rating % 1 >= 0.5) {
+                    stars += '<i class="fas fa-star-half-alt"></i>';
+                } else {
+                    stars += '<i class="far fa-star"></i>';
+                }
+            }
+            return stars;
+        }
+
+        // Search Functionality
+        function initSearch() {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                const suggestions = document.querySelectorAll('.suggestion-item');
+                
+                suggestions.forEach((suggestion, index) => {
+                    if (suggestion.textContent.toLowerCase().includes(query)) {
+                        suggestion.style.display = 'block';
+                        if (index === 0) suggestion.classList.add('active');
+                    } else {
+                        suggestion.style.display = 'none';
+                        suggestion.classList.remove('active');
+                    }
+                });
+
+                searchSuggestions.style.display = query ? 'block' : 'none';
+            });
+
+            document.querySelectorAll('.suggestion-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const productId = parseInt(item.dataset.product);
+                    showProductDetail(productId);
+                    searchInput.value = item.textContent;
+                    searchSuggestions.style.display = 'none';
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!searchContainer.contains(e.target)) {
+                    searchSuggestions.style.display = 'none';
+                }
+            });
+        }
+
+        // Product Detail
+        function showProductDetail(productId) {
+            const product = products[productId];
+            if (!product) return;
+
+            // Update product details
+            productTitle.textContent = product.name;
+            productPrice.textContent = product.price;
+            originalPrice.textContent = product.originalPrice;
+            productDescription.innerHTML = `
+                <p>${product.shortDesc}</p>
+                <button class="description-toggle" onclick="toggleDescription()">
+                    ${productDescription.classList.contains('expanded') ? 'Show less' : 'Read more'}
+                </button>
+                <div class="full-description" style="display: none; margin-top: 1rem;">
+                    ${product.description}
+                </div>
+            `;
+
+            // Update images
+            mainProductImage.src = product.images[0];
+            imageThumbnails.innerHTML = '';
+            product.images.forEach((imgSrc, index) => {
+                const thumbnail = document.createElement('img');
+                thumbnail.src = imgSrc;
+                thumbnail.className = index === 0 ? 'thumbnail active' : 'thumbnail';
+                thumbnail.alt = product.name;
+                thumbnail.onclick = () => switchImage(index);
+                imageThumbnails.appendChild(thumbnail);
+            });
+
+            // Render related products (exclude current)
+            const related = products.filter((_, idx) => idx !== productId).slice(0, 3);
+            renderProductsForGrid(related, relatedProducts);
+
+            // Show product page
+            homepage.style.display = 'none';
+            productPage.style.display = 'block';
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+
+        function switchImage(index) {
+            const product = products.find(p => p.id === parseInt(productTitle.dataset.productId || '0'));
+            if (product) {
+                mainProductImage.src = product.images[index];
+                document.querySelectorAll('.thumbnail').forEach((thumb, i) => {
+                    thumb.classList.toggle('active', i === index);
+                });
+            }
+        }
+
+        function renderProductsForGrid(productsToRender, container) {
+            container.innerHTML = '';
+            productsToRender.slice(0, 3).forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                productCard.innerHTML = `
+                    <img src="${product.images[0]}" alt="${product.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-rating">
+                            <div class="stars">${renderStars(product.rating)}</div>
+                        </div>
+                    </div>
+                `;
+                productCard.addEventListener('click', () => showProductDetail(product.id));
+                container.appendChild(productCard);
+            });
+        }
+
+        function toggleDescription() {
+            productDescription.classList.toggle('expanded');
+        }
+
+        // Back to home
+        function goHome() {
+            homepage.style.display = 'block';
+            productPage.style.display = 'none';
+            renderProducts();
+        }
+
+        // Add back button functionality
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && productPage.style.display === 'block') {
+                goHome();
+            }
+        });
+    </script>
+</body>
+</html>
